@@ -20,8 +20,7 @@ import subprocess
 import tarfile
 import tempfile
 
-
-VERSION = "0.0.1"
+VERSION = "0.0.2"
 TAG = "py3-none-manylinux2014"
 
 
