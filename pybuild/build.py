@@ -26,8 +26,7 @@ TAG = "py3-none-manylinux2014"
 
 
 def _get_pkg_info():
-    return (
-        f"""
+    return f"""
 Metadata-Version: 2.1
 Name: curlinate
 Version: {VERSION}
@@ -42,9 +41,7 @@ Project-URL: Bug Tracker, https://github.com/radian-software/curlinate/issues
 Project-URL: Documentation, https://github.com/radian-software/curlinate
 Project-URL: Source Code, https://github.com/radian-software/curlinate
 Requires-Python: >=3.8,<4.0
-            """.strip()
-        + "\n"
-    )
+            """.strip() + "\n"
 
 
 def build_sdist(sdist_directory, *_):
@@ -96,13 +93,10 @@ def build_wheel(wheel_directory, *_, editable=False):
                 f.write(os.getcwd() + "\n")
             subprocess.run(["go", "build", "."], check=True)
             with open(scripts_dir / "curlinate", "w") as f:
-                f.write(
-                    f"""
+                f.write(f"""
 #!/bin/sh
 exec {shlex.quote(os.getcwd())}/curlinate "$@"
-                """.strip()
-                    + "\n"
-                )
+                """.strip() + "\n")
             (scripts_dir / "curlinate").chmod(0o755)
         else:
             shutil.copy("curlinate.py", workdir / "curlinate.py")
@@ -112,15 +106,12 @@ exec {shlex.quote(os.getcwd())}/curlinate "$@"
         with open(dist_info / "METADATA", "w") as f:
             f.write(_get_pkg_info())
         with open(dist_info / "WHEEL", "w") as f:
-            f.write(
-                f"""
+            f.write(f"""
 Wheel-Version: 1.0
 Generator: some horrifying bullshit you do not want to know about
 Root-Is-Purelib: false
 Tag: {TAG}
-            """.strip()
-                + "\n"
-            )
+            """.strip() + "\n")
         with open(dist_info / "RECORD", "w") as f:
             for item in walk(workdir):
                 if not item.is_file():
